@@ -1,0 +1,1291 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2563eb">
+<title>BKH finance</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-text: #ffffff;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning-bg: #fef9c3;
+    --warning-text: #854d0e;
+    --input-bg: #f8fafc;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-text: #ffffff;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning-bg: #422006;
+    --warning-text: #fef08a;
+    --input-bg: #0f172a;
+  }
+  [data-theme="emerald"] {
+    --bg: #ecfdf5;
+    --card: #ffffff;
+    --text: #064e3b;
+    --muted: #047857;
+    --border: #a7f3d0;
+    --primary: #059669;
+    --primary-text: #ffffff;
+    --success: #10b981;
+    --danger: #e11d48;
+    --warning-bg: #fef3c7;
+    --warning-text: #92400e;
+    --input-bg: #f0fdf4;
+  }
+  [data-theme="gold"] {
+    --bg: #18181b;
+    --card: #27272a;
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --border: #3f3f46;
+    --primary: #eab308;
+    --primary-text: #18181b;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning-bg: #422006;
+    --warning-text: #fde047;
+    --input-bg: #18181b;
+  }
+
+  html { overscroll-behavior: none; -webkit-text-size-adjust: 100%; } * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 85px; padding-top: 64px; overflow-x: hidden; transition: background 0.2s, color 0.2s; }
+  
+  .header { background: var(--card); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: fixed; top: 0; left: 0; right: 0; z-index: 50; box-shadow: 0 1px 8px rgba(0,0,0,.08); }
+  .header-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .badge-test { background: #fef08a; color: #854d0e; font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; }
+  .user-pill { background: var(--input-bg); border: 1px solid var(--border); color: var(--primary); font-weight: 700; font-size: 13px; padding: 6px 10px; border-radius: 10px; }
+
+  .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stat-card { background: var(--card); padding: 12px 10px; border-radius: 14px; border: 1px solid var(--border); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .stat-val { font-size: 16px; font-weight: 800; }
+
+  .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .input { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 12px; font-size: 14px; outline: none; }
+  .input:focus { border-color: var(--primary); }
+  .btn { background: var(--primary); color: var(--primary-text); border: none; padding: 11px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn:active { opacity: 0.85; }
+  .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .tab.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+
+  .client-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: transform 0.1s; }
+  .client-card:active { transform: scale(0.99); }
+  .client-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .client-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--primary); font-size: 15px; overflow: hidden; flex-shrink: 0; }
+  .client-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .client-name { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+  .client-sub { font-size: 12px; color: var(--muted); }
+  .badge { padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .badge-overdue { background: #fee2e2; color: #dc2626; }
+  .badge-soon { background: #fef3c7; color: #d97706; }
+  .badge-ok { background: #dcfce7; color: #16a34a; }
+  .badge-closed { background: #e2e8f0; color: #475569; }
+
+  .client-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .num-label { font-size: 11px; color: var(--muted); }
+  .num-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .note-box { margin-top: 10px; background: var(--warning-bg); color: var(--warning-text); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 175px 12px 0; z-index: 60; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; background: none; border: none; }
+  .nav-item.active { color: var(--primary); }
+  .nav-icon { font-size: 20px; }
+
+  /* Modals */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--card); width: 100%; max-width: 600px; border-radius: 22px 22px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto; animation: slideUp 0.2s ease-out; }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-title { font-size: 18px; font-weight: 800; }
+  .close-btn { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+
+  .form-group { margin-bottom: 12px; }
+  .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Login screen */
+  .login-screen { position: fixed; inset: 0; background: var(--bg); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .login-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px; width: 100%; max-width: 380px; text-align: center; }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .role-btn { background: var(--input-bg); border: 2px solid var(--border); color: var(--text); padding: 14px 10px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .role-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.08); color: var(--primary); }
+
+  .card-section { background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .op-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+  .op-item:last-child { border-bottom: none; }
+  .progress-bar { width: 100%; height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+  .progress-fill { height: 100%; background: var(--success); transition: width 0.3s; }
+  .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 300; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .install-banner { background: var(--primary); color: var(--primary-text); padding: 10px 14px; display: none; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+.logo-badge{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;padding:7px 14px;border-radius:12px;font-weight:800;font-size:16px;letter-spacing:.4px;box-shadow:0 2px 10px rgba(37,99,235,.4);display:inline-flex;align-items:center;gap:4px;}
+.logo-badge b{color:#fbbf24;}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div id="installBanner" class="install-banner">
+  <span>📱 Установить CRM на экран телефона</span>
+  <button class="btn btn-sm" style="background:#fff;color:#0f172a;" onclick="installPWA()">Установить</button>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div style="font-size:36px;margin-bottom:8px;">💼</div>
+    <h2 style="font-size:22px;font-weight:800;">BKH <span style="color:#fbbf24;">finance</span></h2>
+    <p style="font-size:13px;color:var(--muted);margin-top:4px;">Выберите аккаунт и введите ПИН-код</p>
+    
+    <div class="role-grid">
+      <button class="role-btn selected" id="roleBehruz" onclick="selectRole('Бехруз')">👑 Бехруз<br><span style="font-size:11px;font-weight:600;color:var(--muted);">Главный админ</span></button>
+      <button class="role-btn" id="roleAyub" onclick="selectRole('Аюбхон')">👤 Аюбхон<br><span style="font-size:11px;font-weight:600;color:var(--muted);">Сотрудник</span></button>
+    </div>
+
+    <div class="form-group">
+      <input type="password" id="pinInput" class="input" placeholder="Введите ПИН-код" inputmode="numeric" style="text-align:center;font-size:18px;letter-spacing:4px;font-weight:800;">
+    </div>
+    <button class="btn" style="width:100%;padding:13px;" onclick="login()">Войти в систему</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-title">
+    <span class="logo-badge">BKH <b>finance</b></span>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openModal('themeModal')" title="Тема">🎨</button>
+    <button class="icon-btn" onclick="syncData(true)" id="syncBtn" title="Обновить">🔄</button>
+    <span class="user-pill" id="currentUserBadge">Бехруз</span>
+    <button class="icon-btn" onclick="logout()" title="Выйти">🚪</button>
+  </div>
+</div>
+
+<!-- TAB 1: CLIENTS -->
+<div id="tabClients" class="container">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Активных</div>
+      <div class="stat-val" id="statActiveCount">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">В просрочке</div>
+      <div class="stat-val" style="color:var(--danger);" id="statOverdueCount">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Общий долг</div>
+      <div class="stat-val" id="statTotalDebt">0 ₽</div>
+    </div>
+  </div>
+
+  <div class="search-row">
+    <input type="text" id="searchInput" class="input" placeholder="Поиск по имени или телефону..." oninput="renderClients()">
+    <button class="btn" onclick="openAddClientModal()">+ Новый</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-filter="all" onclick="setFilter('all', this)">Все активные</button>
+    <button class="tab" data-filter="overdue" onclick="setFilter('overdue', this)">Просрочка</button>
+    <button class="tab" data-filter="soon" onclick="setFilter('soon', this)">Ближайшие (5 дн.)</button>
+    <button class="tab" data-filter="closed" onclick="setFilter('closed', this)">Архив закрытых</button>
+  </div>
+
+  <div id="clientsList"></div>
+</div>
+
+<!-- TAB 2: CASH & HISTORY -->
+<div id="tabCash" class="container" style="display:none;">
+  <div class="stats-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="stat-card">
+      <div class="stat-label">💰 Касса Бехруз</div>
+      <div class="stat-val" id="cashBehruz">0 ₽</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">💰 Касса Аюбхон</div>
+      <div class="stat-val" id="cashAyub">0 ₽</div>
+    </div>
+  </div>
+
+  <div class="card-section" style="background:var(--card);">
+    <div style="font-weight:800;font-size:15px;margin-bottom:10px;">Добавить приход или расход по кассе</div>
+    <div class="form-row" style="margin-bottom:8px;">
+      <select id="cashType" class="input">
+        <option value="Приход">Приход (+)</option>
+        <option value="Расход">Расход (-)</option>
+      </select>
+      <input type="number" id="cashAmount" class="input" placeholder="Сумма ₽" inputmode="numeric">
+    </div>
+    <div id="cashStaffSelectWrap" class="form-group" style="display:none;">
+      <select id="cashTargetStaff" class="input">
+        <option value="Бехруз">В кассу: Бехруз</option>
+        <option value="Аюбхон">В кассу: Аюбхон</option>
+      </select>
+    </div>
+    <div class="search-row" style="margin-bottom:0;">
+      <input type="text" id="cashComment" class="input" placeholder="Комментарий (за что)">
+      <button class="btn" onclick="addCashOperation()">Сохранить</button>
+    </div>
+  </div>
+
+  <div class="card-section" style="background:var(--card);">
+    <div style="font-weight:800;font-size:15px;margin-bottom:8px;">История операций</div>
+    <div id="operationsList"></div>
+  </div>
+</div>
+
+<!-- TAB 3: REPORTS & ANALYTICS -->
+<div id="tabReports" class="container" style="display:none;">
+  <div class="card-section" style="background:var(--card);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div style="font-weight:800;font-size:16px;">📊 Сводка портфеля</div>
+      <button class="btn btn-sm btn-outline" onclick="copyReportText()">📋 Скопировать отчёт</button>
+    </div>
+    <div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:10px;">
+      <div class="card-section" style="margin:0;">
+        <div class="stat-label">Выдано (активные)</div>
+        <div class="stat-val" id="repIssued">0 ₽</div>
+      </div>
+      <div class="card-section" style="margin:0;">
+        <div class="stat-label">Ожидаемая прибыль</div>
+        <div class="stat-val" style="color:var(--success);" id="repProfit">0 ₽</div>
+      </div>
+      <div class="card-section" style="margin:0;">
+        <div class="stat-label">Собрано за этот месяц</div>
+        <div class="stat-val" style="color:var(--primary);" id="repMonthCollected">0 ₽</div>
+      </div>
+      <div class="card-section" style="margin:0;">
+        <div class="stat-label">Сумма в просрочке</div>
+        <div class="stat-val" style="color:var(--danger);" id="repOverdueSum">0 ₽</div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+        <span>Возврат по активным договорам</span>
+        <span id="repReturnPct">0%</span>
+      </div>
+      <div class="progress-bar"><div id="repReturnBar" class="progress-fill" style="width:0%;"></div></div>
+    </div>
+  </div>
+
+  <div class="card-section" style="background:var(--card);">
+    <div style="font-weight:800;font-size:15px;margin-bottom:8px;">Сборы по сотрудникам (всё время)</div>
+    <div id="repStaffBreakdown"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('clients', this)">
+    <span class="nav-icon">👥</span>
+    <span>Клиенты</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('cash', this)">
+    <span class="nav-icon">💰</span>
+    <span>Касса</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('reports', this)">
+    <span class="nav-icon">📊</span>
+    <span>Отчёты</span>
+  </button>
+</div>
+
+<!-- MODAL: ADD CLIENT -->
+<div id="addClientModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Новый клиент</div>
+      <button class="close-btn" onclick="closeModal('addClientModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ФИО клиента *</label>
+      <input type="text" id="newClientName" class="input" placeholder="Например: Юсуфов Маруфжон">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Телефон *</label>
+        <input type="tel" id="newClientPhone" class="input" placeholder="+79990000000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Дата выдачи *</label>
+        <input type="date" id="newClientDate" class="input">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Сумма выдачи ₽ *</label>
+        <input type="number" id="newClientTotal" class="input" placeholder="50000" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Срок (мес.) *</label>
+        <input type="number" id="newClientTerm" class="input" placeholder="3" inputmode="numeric" oninput="calcExpected()">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Ежемесячный платёж ₽ *</label>
+        <input type="number" id="newClientMonthly" class="input" placeholder="25000" inputmode="numeric" oninput="calcExpected()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ожидаемая сумма ₽ *</label>
+        <input type="number" id="newClientExpected" class="input" placeholder="75000" inputmode="numeric">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Число платежа (если перенос)</label>
+        <input type="number" id="newClientPayDay" class="input" placeholder="Например: 17" min="1" max="31" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Фото из галереи</label>
+        <input type="file" id="newClientPhoto" class="input" accept="image/*" style="padding:8px;">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Комментарий</label>
+      <input type="text" id="newClientComment" class="input" placeholder="Заметка по клиенту">
+    </div>
+    <button class="btn" style="width:100%;padding:13px;" onclick="submitNewClient()">Добавить клиента</button>
+  </div>
+</div>
+
+<!-- MODAL: CLIENT DETAILS -->
+<div id="clientModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="detName">Клиент</div>
+      <button class="close-btn" onclick="closeModal('clientModal')">✕</button>
+    </div>
+
+    <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;">
+      <div id="detPhotoBox" class="client-avatar" style="width:120px;height:120px;font-size:42px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.15);">👤</div>
+      <div style="flex:1;">
+        <div id="detPhone" style="font-size:14px;font-weight:700;margin-bottom:4px;"></div>
+        <div id="detDates" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="detCallBtn" href="#" class="btn btn-sm btn-outline" style="text-decoration:none;">📞 Позвонить</a>
+          <a id="detSmsBtn" href="#" class="btn btn-sm btn-outline" style="text-decoration:none;">📩 СМС</a>
+          <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+            📷 Фото
+            <input type="file" accept="image/*" style="display:none;" onchange="uploadClientPhoto(event)">
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn btn-sm" onclick="openEditClient()">✎ Изменить</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteActiveClient()">🗑 Удалить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <div class="client-nums" style="border:none;padding:0;">
+        <div><div class="num-label">Сумма / Ожид.</div><div class="num-val" id="detTotalExp">0</div></div>
+        <div><div class="num-label">Выплачено</div><div class="num-val" style="color:var(--success);" id="detPaid">0</div></div>
+        <div><div class="num-label">Остаток долга</div><div class="num-val" style="color:var(--danger);" id="detDebt">0</div></div>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:var(--muted);">Ежемес. платёж: <strong id="detMonthly" style="color:var(--text);">0 ₽</strong></span>
+        <span id="detStatusBadge" class="badge"></span>
+      </div>
+    </div>
+
+    <!-- PAY SECTION -->
+    <div class="card-section" id="detPaySection">
+      <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Принять оплату</div>
+      <div class="form-row" style="margin-bottom:8px;">
+        <input type="number" id="payAmountInput" class="input" placeholder="Сумма ₽" inputmode="numeric">
+        <div id="payReceiverWrap" style="display:none;">
+          <select id="payReceiverSelect" class="input">
+            <option value="Бехруз">Касса: Бехруз</option>
+            <option value="Аюбхон">Касса: Аюбхон</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-row" style="margin-bottom:0;">
+        <input type="text" id="payCommentInput" class="input" placeholder="Комментарий к оплате">
+        <button class="btn btn-success" onclick="submitPayment()">Принять</button>
+      </div>
+    </div>
+
+    <!-- CUSTOM PAY DAY & COMMENT -->
+    <div class="card-section">
+      <div style="font-weight:800;font-size:13px;margin-bottom:6px;">📅 Индивидуальное число платежа (1–31)</div>
+      <div class="search-row" style="margin-bottom:10px;">
+        <input type="number" id="detPayDayInput" class="input" placeholder="Авто (по дате выдачи)" min="1" max="31" inputmode="numeric">
+        <button class="btn btn-outline btn-sm" onclick="savePayDay()">Сохранить число</button>
+      </div>
+
+      <div style="font-weight:800;font-size:13px;margin-bottom:6px;">📝 Заметка по клиенту</div>
+      <div class="search-row" style="margin-bottom:0;">
+        <input type="text" id="detCommentInput" class="input" placeholder="Написать заметку...">
+        <button class="btn btn-outline btn-sm" onclick="saveClientComment()">Сохранить</button>
+      </div>
+    </div>
+
+    <!-- CLIENT PAYMENT HISTORY -->
+    <div class="card-section">
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px;">История платежей клиента</div>
+      <div id="detHistoryList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: EDIT CLIENT -->
+<div id="editClientModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Изменение клиента</div>
+      <button class="close-btn" onclick="closeModal('editClientModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ФИО клиента *</label>
+      <input type="text" id="editClientName" class="input">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Телефон *</label>
+        <input type="tel" id="editClientPhone" class="input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Дата выдачи *</label>
+        <input type="date" id="editClientDate" class="input">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Сумма выдачи ₽ *</label>
+        <input type="number" id="editClientTotal" class="input" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Срок (мес.) *</label>
+        <input type="number" id="editClientTerm" class="input" inputmode="numeric">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Ежемесячный платёж ₽ *</label>
+        <input type="number" id="editClientMonthly" class="input" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ожидаемая сумма ₽ *</label>
+        <input type="number" id="editClientExpected" class="input" inputmode="numeric">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Комментарий / заметка</label>
+      <input type="text" id="editClientComment" class="input" placeholder="Заметка по клиенту">
+    </div>
+    <button class="btn" style="width:100%;padding:13px;" onclick="submitEditClient()">Сохранить изменения</button>
+  </div>
+</div>
+
+<!-- MODAL: THEMES -->
+<div id="themeModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🎨 Оформление</div>
+      <button class="close-btn" onclick="closeModal('themeModal')">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button class="btn btn-outline" onclick="setTheme('light')">☀️ Светлая</button>
+      <button class="btn btn-outline" onclick="setTheme('dark')">🌙 Тёмная</button>
+      <button class="btn btn-outline" onclick="setTheme('emerald')">🌿 Изумрудная</button>
+      <button class="btn btn-outline" onclick="setTheme('gold')">✨ Графит и Золото</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymzmBtL9PoRJsFsJqpwjhccHfznKjj922a8mBbx5lDITfbYwOjzV-kTlVrH7rvPsJhYA/exec";
+const PINS = { "Бехруз": "2902", "Аюбхон": "1995" };
+const BASE_CASH = { "Бехруз": 0, "Аюбхон": 0 }; // баланс считается из листа «касса» + платежи
+
+let selectedRole = "Бехруз";
+let currentUser = localStorage.getItem("crm_user") || "";
+let clients = JSON.parse(localStorage.getItem("crm_clients_cache") || "[]");
+let operations = JSON.parse(localStorage.getItem("crm_ops_cache") || "[]");
+let currentFilter = "all";
+let activeClientRow = null;
+let deferredPrompt = null;
+
+// PWA Manifest & Service Worker setup
+(function initPWA() {
+  const manifest = {
+    name: "BKH finance",
+    short_name: "BKH finance",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#f1f5f9",
+    theme_color: "#2563eb",
+    icons: [{
+      src: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2563eb"/><text x="50" y="66" font-size="52" text-anchor="middle" fill="#fff">B</text></svg>'),
+      sizes: "192x192",
+      type: "image/svg+xml"
+    }]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = URL.createObjectURL(blob);
+  document.head.appendChild(link);
+
+  if ("serviceWorker" in navigator) {
+    const swCode = "self.addEventListener('fetch', function(e) {});";
+    const swBlob = new Blob([swCode], { type: "application/javascript" });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+  }
+})();
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBanner").style.display = "flex";
+});
+
+function installPWA() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById("installBanner").style.display = "none";
+    });
+  }
+}
+
+// Theme
+const savedTheme = localStorage.getItem("crm_theme") || "light";
+document.documentElement.setAttribute("data-theme", savedTheme);
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("crm_theme", t);
+  closeModal("themeModal");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+
+// Auth
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById("roleBehruz").classList.toggle("selected", role === "Бехруз");
+  document.getElementById("roleAyub").classList.toggle("selected", role === "Аюбхон");
+}
+
+function login() {
+  const pin = document.getElementById("pinInput").value.trim();
+  if (PINS[selectedRole] === pin) {
+    currentUser = selectedRole;
+    localStorage.setItem("crm_user", currentUser);
+    document.getElementById("pinInput").value = "";
+    function loadDemo() {
+  const demoClients = [
+    { rowNumber: 2, id: 1, name: "Нарзикулов Фарходжон", phone: "89912537178", issueDate: "20.10.2026", totalAmount: 78000, term: 6, monthly: 13000, expected: 78000, paid: 10000, debt: 68000, comment: "Демо: пример просрочки", photoUrl: "", payDay: 0 },
+    { rowNumber: 3, id: 2, name: "Амирбекова Нодира", phone: "89998590400", issueDate: "12.11.2026", totalAmount: 96000, term: 3, monthly: 32000, expected: 96000, paid: 0, debt: 96000, comment: "Демо: платёж скоро", photoUrl: "", payDay: 0 },
+    { rowNumber: 4, id: 3, name: "Казымали уулу Калча", phone: "89996746544", issueDate: "25.11.2026", totalAmount: 96000, term: 3, monthly: 32000, expected: 96000, paid: 64000, debt: 32000, comment: "Демо: всё по графику", photoUrl: "", payDay: 0 }
+  ];
+  const demoOps = [
+    { opRow: 1001, date: "03.12.2026", type: "Приход", staff: "Бехруз", client: "-", amount: 395000, comment: "Демо: наличные", clientRow: 0 },
+    { opRow: 1002, date: "03.12.2026", type: "Приход", staff: "Аюбхон", client: "-", amount: 666344, comment: "Демо: ВТБ", clientRow: 0 },
+    { opRow: 1003, date: "04.12.2026", type: "Расход", staff: "Бехруз", client: "-", amount: 31000, comment: "Демо: выдача", clientRow: 0 },
+    { opRow: 1004, date: "05.12.2026", type: "Оплата клиента", staff: "Аюбхон", client: "Казымали уулу Калча", amount: 32000, comment: "Демо-платёж", clientRow: 4 }
+  ];
+  clients = demoClients;
+  operations = demoOps;
+  renderAll();
+  if (!window._demoShown) { showToast("Демо-режим: подключите ссылку сервера (SCRIPT_URL)"); window._demoShown = true; }
+}
+
+initApp();
+  } else {
+    showToast("❌ Неверный ПИН-код");
+  }
+}
+
+function logout() {
+  currentUser = "";
+  localStorage.removeItem("crm_user");
+  document.getElementById("loginScreen").style.display = "flex";
+}
+
+function initApp() {
+  if (!currentUser) {
+    document.getElementById("loginScreen").style.display = "flex";
+    return;
+  }
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("currentUserBadge").textContent = (currentUser === "Бехруз" ? "👑 " : "👤 ") + currentUser;
+  document.getElementById("cashStaffSelectWrap").style.display = currentUser === "Бехруз" ? "block" : "none";
+  renderAll();
+  syncData(false);
+}
+
+function formatMoney(num) {
+  return Math.round(Number(num) || 0).toLocaleString("ru-RU") + " ₽";
+}
+
+// Schedule & Overdue logic with custom payDay support
+function analyzeClient(c) {
+  if (c.debt <= 0) return { status: "closed", daysOverdue: 0, nextDateStr: "Закрыт", dueAmount: 0 };
+  
+  const parts = String(c.issueDate).split(".");
+  if (parts.length !== 3) return { status: "ok", daysOverdue: 0, nextDateStr: "", dueAmount: c.monthly };
+  
+  const issueDate = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const monthly = Number(c.monthly) || 1;
+  const paidMonths = Math.floor((Number(c.paid) || 0) / monthly);
+  const nextInstallmentNum = paidMonths + 1;
+
+  // Next payment date: от даты 1-й оплаты (если задана) или выдача + 1 месяц
+  let base = null;
+  if (c.firstPayDate) {
+    const fp = String(c.firstPayDate).split(".");
+    if (fp.length === 3) base = new Date(Number(fp[2]), Number(fp[1]) - 1, Number(fp[0]));
+  }
+  if (!base) base = new Date(issueDate.getFullYear(), issueDate.getMonth() + 1, issueDate.getDate());
+  let nextDate = new Date(base.getFullYear(), base.getMonth() + paidMonths, base.getDate());
+  if (c.payDay && c.payDay >= 1 && c.payDay <= 31) {
+    const maxDaysInMonth = new Date(nextDate.getFullYear(), nextDate.getMonth() + 1, 0).getDate();
+    nextDate.setDate(Math.min(c.payDay, maxDaysInMonth));
+  }
+  nextDate.setHours(0, 0, 0, 0);
+
+  const diffDays = Math.round((nextDate - today) / (1000 * 60 * 60 * 24));
+  const nextDateStr = String(nextDate.getDate()).padStart(2, "0") + "." + String(nextDate.getMonth() + 1).padStart(2, "0") + "." + nextDate.getFullYear();
+
+  if (diffDays < 0) {
+    return { status: "overdue", daysOverdue: Math.abs(diffDays), nextDateStr, dueAmount: monthly };
+  } else if (diffDays <= 5) {
+    return { status: "soon", daysLeft: diffDays, nextDateStr, dueAmount: monthly };
+  }
+  return { status: "ok", daysLeft: diffDays, nextDateStr, dueAmount: monthly };
+}
+
+function renderAll() {
+  renderClients();
+  renderCash();
+  renderReports();
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  renderClients();
+}
+
+function renderClients() {
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  let activeCount = 0, overdueCount = 0, totalDebt = 0;
+
+  const enriched = clients.map(c => {
+    const info = analyzeClient(c);
+    if (c.debt > 0) {
+      activeCount++;
+      totalDebt += c.debt;
+      if (info.status === "overdue") overdueCount++;
+    }
+    return { ...c, info };
+  });
+
+  document.getElementById("statActiveCount").textContent = activeCount;
+  document.getElementById("statOverdueCount").textContent = overdueCount;
+  document.getElementById("statTotalDebt").textContent = formatMoney(totalDebt);
+
+  let filtered = enriched.filter(c => {
+    const matchText = c.name.toLowerCase().includes(query) || String(c.phone).includes(query);
+    if (!matchText) return false;
+    if (currentFilter === "closed") return c.debt <= 0;
+    if (c.debt <= 0) return false;
+    if (currentFilter === "overdue") return c.info.status === "overdue";
+    if (currentFilter === "soon") return c.info.status === "soon";
+    return true;
+  });
+
+  if (currentFilter === "overdue") {
+    filtered.sort((a, b) => b.info.daysOverdue - a.info.daysOverdue);
+  } else if (currentFilter === "soon") {
+    filtered.sort((a, b) => a.info.daysLeft - b.info.daysLeft);
+  }
+
+  const listEl = document.getElementById("clientsList");
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px 10px;">Нет клиентов в этом списке</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(c => {
+    let badgeHtml = "";
+    if (c.debt <= 0) badgeHtml = '<span class="badge badge-closed">Закрыт</span>';
+    else if (c.info.status === "overdue") badgeHtml = `<span class="badge badge-overdue">Просрочка ${c.info.daysOverdue} дн.</span>`;
+    else if (c.info.status === "soon") badgeHtml = `<span class="badge badge-soon">${c.info.daysLeft === 0 ? "Сегодня" : "Через " + c.info.daysLeft + " дн."} (${c.info.nextDateStr})</span>`;
+    else badgeHtml = `<span class="badge badge-ok">Платёж ${c.info.nextDateStr}</span>`;
+
+    const initials = c.name.split(" ").slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+    const avatarHtml = c.photoUrl ? `<img src="${c.photoUrl}" alt="">` : initials;
+
+    return `
+      <div class="client-card" onclick="openClientModal(${c.rowNumber})">
+        <div class="client-top">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div class="client-avatar">${avatarHtml}</div>
+            <div>
+              <div class="client-name">${c.name}</div>
+              <div class="client-sub">📞 ${c.phone} • от ${c.issueDate}${c.payDay ? ' (число: ' + c.payDay + ')' : ''}</div>
+            </div>
+          </div>
+          ${badgeHtml}
+        </div>
+        <div class="client-nums">
+          <div><div class="num-label">Ежемес. платёж</div><div class="num-val">${formatMoney(c.monthly)}</div></div>
+          <div><div class="num-label">Выплачено</div><div class="num-val" style="color:var(--success);">${formatMoney(c.paid)}</div></div>
+          <div><div class="num-label">Остаток долга</div><div class="num-val" style="color:var(--danger);">${formatMoney(c.debt)}</div></div>
+        </div>
+        ${c.comment ? `<div class="note-box">📝 ${c.comment}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+
+// === НОРМАЛИЗАЦИЯ ДАННЫХ СЕРВЕРА ===
+const CUTOFF_TS = new Date(2026, 11, 8, 0, 0, 0).getTime(); // 08.12.2026 — показывать только новое
+function normStaff(v) {
+  const s = String(v || "").trim().toLowerCase();
+  if (s.includes("бехруз") || s.includes("behruz")) return "Бехруз";
+  if (s.includes("аюб") || s.includes("ayub")) return "Аюбхон";
+  return String(v || "").trim();
+}
+function parseAmount(v) {
+  if (typeof v === "number") return v;
+  const s = String(v || "").replace(/\u00A0/g, "").replace(/\s/g, "").replace(/₽/g, "").replace(",", ".");
+  const n = Number(s);
+  return isNaN(n) ? 0 : n;
+}
+function fmtDate(v) {
+  const s = String(v || "").trim();
+  if (/^\d{2}\.\d{2}\.\d{4}/.test(s)) return s;
+  const d = new Date(s);
+  if (isNaN(d)) return s;
+  const p = n => String(n).padStart(2, "0");
+  const base = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+  if (/\d{1,2}:\d{2}/.test(s)) return base + ` ${p(d.getHours())}:${p(d.getMinutes())}`;
+  return base;
+}
+function opTs(op) {
+  const s = String(op.date || "").trim();
+  const m1 = s.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+  if (m1) return new Date(+m1[3], +m1[2] - 1, +m1[1], 23, 59).getTime();
+  const d = new Date(s);
+  return isNaN(d) ? 0 : d.getTime();
+}
+function normType(v) {
+  const s = String(v || "").toLowerCase();
+  if (s.includes("оплат") || s.includes("приход")) return "Оплата клиента";
+  return String(v || "").trim() || "Расход";
+}
+function normalizeOps(list) {
+  return (list || []).map(op => ({
+    opRow: op.opRow || 0,
+    date: fmtDate(op.date),
+    type: normType(op.type),
+    staff: normStaff(op.staff),
+    client: String(op.client || "").trim(),
+    amount: parseAmount(op.amount),
+    comment: op.comment || "",
+    clientRow: op.clientRow || 0
+  }));
+}
+function opVisible(op) { return opTs(op) >= CUTOFF_TS; }
+function sameName(a, b) { return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase(); }
+
+function renderCash() {
+  let behruz = BASE_CASH["Бехруз"];
+  let ayub = BASE_CASH["Аюбхон"];
+
+  operations.forEach(op => {
+    const amt = parseAmount(op.amount);
+    const isPlus = op.type === "Оплата клиента" || op.type === "Приход";
+    const delta = isPlus ? amt : -amt;
+    if (op.staff === "Бехруз") behruz += delta;
+    else if (op.staff === "Аюбхон") ayub += delta;
+  });
+
+  document.getElementById("cashBehruz").textContent = formatMoney(behruz);
+  document.getElementById("cashAyub").textContent = formatMoney(ayub);
+
+  const opsEl = document.getElementById("operationsList");
+  if (operations.length === 0) {
+    opsEl.innerHTML = '<div style="color:var(--muted);font-size:13px;">Операций пока нет</div>';
+    return;
+  }
+
+  const visibleOps = operations.filter(opVisible);
+  if (visibleOps.length === 0 && operations.length > 0) {
+    opsEl.innerHTML = '<div style="color:var(--muted);font-size:13px;">Показываются операции с 08.12.2026</div>';
+    return;
+  }
+  opsEl.innerHTML = visibleOps.map(op => {
+    const isPlus = op.type === "Оплата клиента" || op.type === "Приход";
+    const undoBtn = (currentUser === "Бехруз" && op.opRow)
+      ? `<button class="btn btn-danger btn-sm" onclick="undoOperation(${op.opRow})">↩ Отменить</button>`
+      : "";
+    return `
+      <div class="op-item">
+        <div>
+          <div style="font-weight:700;font-size:14px;">${op.client && op.client !== "-" ? op.client : op.staff}</div>
+          <div style="font-size:11px;color:var(--muted);">${op.date}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-weight:800;font-size:14px;color:${isPlus ? "var(--success)" : "var(--danger)"};">${isPlus ? "+" : "-"}${formatMoney(op.amount)}</span>
+          ${undoBtn}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReports() {
+  let activeIssued = 0, activeExpected = 0, activePaid = 0, overdueSum = 0;
+  clients.forEach(c => {
+    if (c.debt > 0) {
+      activeIssued += Number(c.totalAmount) || 0;
+      activeExpected += Number(c.expected) || 0;
+      activePaid += Number(c.paid) || 0;
+      const info = analyzeClient(c);
+      if (info.status === "overdue") overdueSum += Number(c.monthly) || 0;
+    }
+  });
+
+  const profit = Math.max(0, activeExpected - activeIssued);
+  const pct = activeExpected > 0 ? Math.min(100, Math.round((activePaid / activeExpected) * 100)) : 0;
+
+  const now = new Date();
+  const curMonthStr = "." + String(now.getMonth() + 1).padStart(2, "0") + "." + now.getFullYear();
+  let monthCollected = 0;
+  let staffTotals = { "Бехруз": 0, "Аюбхон": 0 };
+
+  operations.forEach(op => {
+    if (op.type === "Оплата клиента") {
+      const amt = Number(op.amount) || 0;
+      if (String(op.date).includes(curMonthStr)) monthCollected += amt;
+      if (staffTotals[op.staff] !== undefined) staffTotals[op.staff] += amt;
+    }
+  });
+
+  document.getElementById("repIssued").textContent = formatMoney(activeIssued);
+  document.getElementById("repProfit").textContent = formatMoney(profit);
+  document.getElementById("repMonthCollected").textContent = formatMoney(monthCollected);
+  document.getElementById("repOverdueSum").textContent = formatMoney(overdueSum);
+  document.getElementById("repReturnPct").textContent = pct + "%";
+  document.getElementById("repReturnBar").style.width = pct + "%";
+
+  document.getElementById("repStaffBreakdown").innerHTML = `
+    <div class="op-item"><span>💰 Бехруз (собрано платежей)</span><strong>${formatMoney(staffTotals["Бехруз"])}</strong></div>
+    <div class="op-item"><span>💰 Аюбхон (собрано платежей)</span><strong>${formatMoney(staffTotals["Аюбхон"])}</strong></div>
+  `;
+}
+
+function copyReportText() {
+  const text = `📊 Отчёт BKH finance:
+• Касса Бехруз: ${document.getElementById("cashBehruz").textContent}
+• Касса Аюбхон: ${document.getElementById("cashAyub").textContent}
+• Активных клиентов: ${document.getElementById("statActiveCount").textContent}
+• Общий долг: ${document.getElementById("statTotalDebt").textContent}
+• Собрано за месяц: ${document.getElementById("repMonthCollected").textContent}`;
+  navigator.clipboard.writeText(text).then(() => showToast("✅ Отчёт скопирован!"));
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tabClients").style.display = tab === "clients" ? "block" : "none";
+  document.getElementById("tabCash").style.display = tab === "cash" ? "block" : "none";
+  document.getElementById("tabReports").style.display = tab === "reports" ? "block" : "none";
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+// Add Client
+function openAddClientModal() {
+  document.getElementById("newClientDate").value = new Date().toISOString().split("T")[0];
+  openModal("addClientModal");
+}
+
+function calcExpected() {
+  const term = Number(document.getElementById("newClientTerm").value) || 0;
+  const monthly = Number(document.getElementById("newClientMonthly").value) || 0;
+  if (term > 0 && monthly > 0) {
+    document.getElementById("newClientExpected").value = term * monthly;
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxW = 700;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.75));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function submitNewClient() {
+  const name = document.getElementById("newClientName").value.trim();
+  const phone = document.getElementById("newClientPhone").value.trim();
+  const issueDate = document.getElementById("newClientDate").value;
+  const totalAmount = Number(document.getElementById("newClientTotal").value) || 0;
+  const term = Number(document.getElementById("newClientTerm").value) || 0;
+  const monthly = Number(document.getElementById("newClientMonthly").value) || 0;
+  const expected = Number(document.getElementById("newClientExpected").value) || 0;
+  const payDay = Number(document.getElementById("newClientPayDay").value) || 0;
+  const comment = document.getElementById("newClientComment").value.trim();
+  const photoInput = document.getElementById("newClientPhoto");
+
+  if (!name || !phone || !totalAmount || !term || !monthly) {
+    showToast("⚠️ Заполните обязательные поля");
+    return;
+  }
+
+  let photoBase64 = "";
+  if (photoInput.files && photoInput.files[0]) {
+    photoBase64 = await compressImage(photoInput.files[0]);
+  }
+
+  const parts = issueDate.split("-");
+  const formattedDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : issueDate;
+  const tempRow = clients.length + 2;
+
+  // Optimistic UI update
+  clients.push({
+    rowNumber: tempRow,
+    id: clients.length + 1,
+    name, phone,
+    issueDate: formattedDate,
+    totalAmount, term, monthly, expected,
+    paid: 0,
+    debt: expected,
+    comment,
+    photoUrl: photoBase64,
+    payDay
+  });
+  saveCache();
+  renderAll();
+  closeModal("addClientModal");
+  showToast("✅ Клиент добавлен");
+
+  // Clear form
+  ["newClientName","newClientPhone","newClientTotal","newClientTerm","newClientMonthly","newClientExpected","newClientPayDay","newClientComment","newClientPhoto"].forEach(id => document.getElementById(id).value = "");
+
+  sendPost({ action: "addClient", name, phone, issueDate, totalAmount, term, monthly, expected, payDay, comment, photoBase64 });
+}
+
+// Edit & Delete client
+function openEditClient() {
+  const c = clients.find(x => x.rowNumber === activeClientRow);
+  if (!c) return;
+  document.getElementById("editClientName").value = c.name || "";
+  document.getElementById("editClientPhone").value = c.phone || "";
+  let m = String(c.issueDate || "").match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (!m) m = String(c.issueDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  document.getElementById("editClientDate").value = m ? (m[1].length === 4 ? `${m[1]}-${m[2]}-${m[3]}` : `${m[3]}-${m[2]}-${m[1]}`) : "";
+  document.getElementById("editClientTotal").value = c.totalAmount || 0;
+  document.getElementById("editClientTerm").value = c.term || 0;
+  document.getElementById("editClientMonthly").value = c.monthly || 0;
+  document.getElementById("editClientExpected").value = c.expected || 0;
+  document.getElementById("editClientComment").value = c.comment || "";
+  closeModal("clientModal");
+  openModal("editClientModal");
+}
+
+async function submitEditClient() {
+  const c = clients.find(x => x.rowNumber === activeClientRow);
+  if (!c) return;
+  const name = document.getElementById("editClientName").value.trim();
+  const phone = document.getElementById("editClientPhone").value.trim();
+  const issueDate = document.getElementById("editClientDate").value;
+  const totalAmount = Number(document.getElementById("editClientTotal").value) || 0;
+  const term = Number(document.getElementById("editClientTerm").value) || 0;
+  const monthly = Number(document.getElementById("editClientMonthly").value) || 0;
+  const expected = Number(document.getElementById("editClientExpected").value) || 0;
+  const comment = document.getElementById("editClientComment").value.trim();
+
+  if (!name || !phone || !totalAmount || !term || !monthly) {
+    showToast("⚠️ Заполните обязательные поля");
+    return;
+  }
+
+  const parts = issueDate.split("-");
+  const formattedDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : issueDate;
+
+  Object.assign(c, { name, phone, issueDate: formattedDate, totalAmount, term, monthly, expected, comment, debt: Math.max(0, expected - (c.paid || 0)) });
+  saveCache();
+  renderAll();
+  closeModal("editClientModal");
+  showToast("✅ Изменения сохранены");
+
+  sendPost({ action: "editClient", rowNumber: c.rowNumber, name, phone, issueDate, totalAmount, term, monthly, expected, comment });
+}
+
+function deleteActiveClient() {
+  const c = clients.find(x => x.rowNumber === activeClientRow);
+  if (!c) return;
+  if (!confirm(`Удалить клиента «${c.name}»? Действие необратимо.`)) return;
+  clients = clients.filter(x => x.rowNumber !== activeClientRow);
+  saveCache();
+  renderAll();
+  closeModal("clientModal");
+  showToast("🗑 Клиент удалён");
+  sendPost({ action: "deleteClient", rowNumber: c.rowNumber });
+}
+
+// Client Card
+function openClientModal(rowNumber) {
+  activeClientRow = rowNumber;
+  const c = clients.find(x => x.rowNumber === rowNumber);
+  if (!c) return;
+
+  const info = analyzeClient(c);
+  document.getElementById("detName").textContent = c.name;
+  document.getElementById("detPhone").textContent = c.phone;
+  document.getElementById("detDates").textContent = `Выдан: ${c.issueDate} • Срок: ${c.term} мес.`;
+  document.getElementById("detCallBtn").href = `tel:${c.phone}`;
+
+  const smsText = encodeURIComponent(`Здравствуйте, ${c.name}! Напоминаем об оплате рассрочки: ${formatMoney(c.monthly)} руб. Остаток: ${formatMoney(c.debt)} руб. Срок до ${(c.info && c.info.nextDateStr) || ""}. Спасибо!`);
+  document.getElementById("detSmsBtn").href = `sms:${c.phone}&body=${smsText}`;
+
+  const initials = c.name.split(" ").slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+  document.getElementById("detPhotoBox").innerHTML = c.photoUrl ? `<img src="${c.photoUrl}" alt="">` : initials;
+
+  document.getElementById("detTotalExp").textContent = `${formatMoney(c.totalAmount)} / ${formatMoney(c.expected)}`;
+  document.getElementById("detPaid").textContent = formatMoney(c.paid);
+  document.getElementById("detDebt").textContent = formatMoney(c.debt);
+  document.getElementById("detMonthly").textContent = formatMoney(c.monthly);
+
+  const badge = document.getElementById("detStatusBadge");
+  if (c.debt <= 0) { badge.className = "badge badge-closed"; badge.textContent = "Закрыт"; }
+  else if (info.status === "overdue") { badge.className = "badge badge-overdue"; badge.textContent = `Просрочка ${info.daysOverdue} дн.`; }
+  else { badge.className = "badge badge-ok"; badge.textContent = `След. платёж: ${info.nextDateStr}`; }
+
+  document.getElementById("detPaySection").style.display = c.debt > 0 ? "block" : "none";
+  document.getElementById("payAmountInput").value = c.monthly;
+  document.getElementById("payCommentInput").value = "";
+  document.getElementById("payReceiverWrap").style.display = currentUser === "Бехруз" ? "block" : "none";
+  document.getElementById("payReceiverSelect").value = currentUser;
+
+  document.getElementById("detPayDayInput").value = c.payDay || "";
+  document.getElementById("detCommentInput").value = c.comment || "";
+
+  const clientOps = operations.filter(op => sameName(op.client, c.name) && op.type === "Оплата клиента" && opVisible(op));
+  document.getElementById("detHistoryList").innerHTML = clientOps.length
+    ? clientOps.map(op => `<div class="op-item"><span>${fmtDate(op.date)} (${op.staff})</span><strong style="color:var(--success);">+${formatMoney(parseAmount(op.amount))}</strong></div>`).join("")
+    : '<div style="font-size:12px;color:var(--muted);">Платежей пока не зафиксировано</div>';
+
+  openModal("clientModal");
+}
+
+function submitPayment() {
+  const c = clients.find(x => x.rowNumber === activeClientRow);
+  if (!c) return;
+  const amount = Number(document.getElementById("payAmountInput").value) || 0;
+  const comment = document.getElementById("payCommentInput").value.trim();
+  const receiver = currentUser === "Бехруз" ? document.getElementById("payReceiverSelect").value : currentUser;
+
+  if (amount <= 0) {
+    showToast("⚠️ Введите сумму оплаты");
+    return;
+  }
+
+  c.paid = (Number(c.paid) || 0) + amount;
+  c.debt = Math.max(0, (Number(c.debt) || 0) - amount);
+
+  const now = new Date();
+  const dateStr = `${String(now.getDate()).padStart(2,"0")}.${String(now.getMonth()+1).padStart(2,"0")}.${now.getFullYear()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  operations.unshift({ opRow: 0, date: dateStr, type: "Оплата клиента", staff: receiver, client: c.name, amount, comment, clientRow: c.rowNumber });
+
+  saveCache();
+  renderAll();
+  closeModal("clientModal");
+  showToast(`✅ Принято ${formatMoney(amount)} (${receiver})`);
+
+  sendPost({ action: "payment", rowNumber: c.rowNumber, clientName: c.name, amount, staff: receiver, comment });
+}
+
+function savePayDay() {
+  const c = clients.find(x => x.rowNumber === activeClientRow);
+  if (!c) return;
+  const pDay = Number(document.getElementById("detPayDayInput").value) || 0;
+  c.payDay = (pDay >= 1 && pDay <= 31) ? pDay : 0;
+  saveCache();
+  renderAll();
+  showToast("✅ День платежа сохранён");
+  sendPost({ action: "setPayDay", rowNumber: c.rowNumber, payDay: c.payDay });
+}
+
+function saveClientComment() {
+  const c = clients.find(x => x.rowNumber === activeClientRow);
+  if (!c) return;
+  c.comment = document.getElementById("detCommentInput").value.trim();
+  saveCache();
+  renderAll();
+  showToast("✅ Заметка сохранена");
+  sendPost({ action: "comment", rowNumber: c.rowNumber, comment: c.comment });
+}
+
+async function uploadClientPhoto(event) {
+  const file = event.target.files[0];
+  const c = clients.find(x => x.rowNumber === activeClientRow);
+  if (!file || !c) return;
+  const b64 = await compressImage(file);
+  c.photoUrl = b64;
+  document.getElementById("detPhotoBox").innerHTML = `<img src="${b64}" alt="">`;
+  saveCache();
+  renderAll();
+  showToast("📷 Фото загружается...");
+  sendPost({ action: "uploadPhoto", rowNumber: c.rowNumber, photoBase64: b64 });
+}
+
+function addCashOperation() {
+  const type = document.getElementById("cashType").value;
+  const amount = Number(document.getElementById("cashAmount").value) || 0;
+  const comment = document.getElementById("cashComment").value.trim();
+  const staff = currentUser === "Бехруз" ? document.getElementById("cashTargetStaff").value : currentUser;
+
+  if (amount <= 0) {
+    showToast("⚠️ Введите сумму");
+    return;
+  }
+
+  const now = new Date();
+  const dateStr = `${String(now.getDate()).padStart(2,"0")}.${String(now.getMonth()+1).padStart(2,"0")}.${now.getFullYear()} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  operations.unshift({ opRow: 0, date: dateStr, type, staff, client: "-", amount, comment, clientRow: 0 });
+
+  document.getElementById("cashAmount").value = "";
+  document.getElementById("cashComment").value = "";
+  saveCache();
+  renderAll();
+  showToast("✅ Операция записана");
+
+  sendPost({ action: "cash", type, staff, amount, comment });
+}
+
+function undoOperation(opRow) {
+  if (!confirm("Отменить эту операцию и вернуть данные?")) return;
+  const idx = operations.findIndex(o => o.opRow === opRow);
+  if (idx !== -1) {
+    const op = operations[idx];
+    if (op.type === "Оплата клиента") {
+      const c = clients.find(x => x.rowNumber === op.clientRow || x.name === op.client);
+      if (c) {
+        c.paid = Math.max(0, (Number(c.paid) || 0) - op.amount);
+        c.debt = (Number(c.debt) || 0) + op.amount;
+      }
+    }
+    operations.splice(idx, 1);
+    saveCache();
+    renderAll();
+  }
+  showToast("✅ Операция отменена");
+  sendPost({ action: "undo", opRow });
+}
+
+// Network & Cache
+function saveCache() {
+  localStorage.setItem("crm_clients_cache", JSON.stringify(clients));
+  localStorage.setItem("crm_ops_cache", JSON.stringify(operations));
+}
+
+function syncData(manual) {
+  const btn = document.getElementById("syncBtn");
+  btn.style.opacity = "0.5";
+  if (!SCRIPT_URL) { loadDemo(); btn.style.opacity = "1"; return; }
+  fetch(SCRIPT_URL)
+    .then(r => r.json())
+    .then(data => {
+      const d = (data && (data.result || data.data) && !Array.isArray(data)) ? (data.result || data.data) : data;
+      const ok = d && (d.status === "ok" || Array.isArray(d.clients) || Array.isArray(d.operations));
+      if (ok) {
+        clients = d.clients || [];
+        operations = normalizeOps(d.operations || []);
+        saveCache();
+        renderAll();
+        if (manual) showToast("✅ Данные обновлены");
+      } else if (manual) {
+        showToast("❌ Сервер ответил пусто");
+      }
+    })
+    .catch(() => {
+      if (manual) showToast("❌ Ошибка сети — проверь интернет");
+      else if (!window._netErrShown) { window._netErrShown = true; showToast("❌ Не удалось загрузить данные"); setTimeout(() => window._netErrShown = false, 10000); }
+    })
+    .finally(() => { btn.style.opacity = "1"; });
+}
+
+function sendPost(payload) {
+  if (!SCRIPT_URL) { showToast("Демо-режим: вставьте ссылку сервера в SCRIPT_URL"); return; }
+  if (window._saving) return;
+  window._saving = true;
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  })
+    .then(r => r.json())
+    .then(() => syncData(false))
+    .catch(() => showToast("❌ Ошибка сохранения в таблицу"))
+    .finally(() => { window._saving = false; });
+}
+
+initApp();
+</script>
+</body>
+</html>
+
